@@ -20,6 +20,9 @@ PUBLISHED_HARDWARE_FILES = (
     "img/unit_bottom_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png",
     "img/unit_block_diagram_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png",
     "pinout/unit_j4_header_pinout_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png",
+    "pinout/unit_dimensions_v_0_0_1ue0097_es8311.pdf",
+    "pinout/unit_topology_v_0_0_1ue0097_es8311.png",
+    "pinout/unit_pinout_v_0_0_1ue0097_es8311_es.pdf",
     "resources/es8311_user_guide.pdf",
     "resources/unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf",
 )
@@ -262,14 +265,14 @@ def scan_published_files():
     )
 
 
-def render_resource(item):
+def render_resource(item, url_prefix=""):
     """Render one accessible horizontal resource row."""
     title = html.escape(item["title"])
     description = html.escape(item["description"])
     filename = html.escape(item["display_path"])
     extension = html.escape(item["extension"].lstrip(".").upper() or "FILE")
     size = html.escape(item["size_human"])
-    url = html.escape(item["url"], quote=True)
+    url = html.escape(url_prefix + item["url"], quote=True)
 
     return f"""
         <article class="resource-item" data-search="{html.escape((item['title'] + ' ' + item['path'] + ' ' + item['description']).lower(), quote=True)}">
@@ -289,7 +292,7 @@ def render_resource(item):
         </article>"""
 
 
-def generate_html_page(files):
+def generate_html_page(files, output_path, url_prefix=""):
     """Generate a responsive, dependency-free hardware resource page."""
     product_title = load_product_title()
     escaped_product_title = html.escape(product_title)
@@ -303,7 +306,7 @@ def generate_html_page(files):
         items = grouped[category]
         if not items:
             continue
-        rows = "\n".join(render_resource(item) for item in items)
+        rows = "\n".join(render_resource(item, url_prefix) for item in items)
         sections.append(
             f"""
       <section class="resource-section">
@@ -523,18 +526,17 @@ def generate_html_page(files):
 </html>
 """
 
-    DOCS_HARDWARE_DIR.mkdir(parents=True, exist_ok=True)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     page = "\n".join(line.rstrip() for line in page.splitlines()).strip() + "\n"
-    (DOCS_HARDWARE_DIR / "index.html").write_text(page, encoding="utf-8")
-    root_page = page.replace("<head>", '<head>\n  <base href="hardware/">', 1)
-    (DOCS_DIR / "index.html").write_text(root_page, encoding="utf-8")
+    output_path.write_text(page, encoding="utf-8")
 
 
 def main():
     """Publish the hardware resources and index page."""
     copy_hardware_files()
     files = scan_published_files()
-    generate_html_page(files)
+    generate_html_page(files, DOCS_HARDWARE_DIR / "index.html")
+    generate_html_page(files, DOCS_DIR / "index.html", url_prefix="hardware/")
     print(f"Published {len(files)} hardware files to {DOCS_HARDWARE_DIR}")
     print(f"Generated {DOCS_DIR / 'index.html'}")
     print(f"Generated {DOCS_HARDWARE_DIR / 'index.html'}")

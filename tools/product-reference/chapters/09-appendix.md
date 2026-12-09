@@ -2,29 +2,20 @@
 
 ### **9.1 Schematic**
 
-The source drawing is
-[Revision 2.0 schematic](https://github.com/UNIT-Electronics-MX/unit_devlab_i2s_es8311_codec_with_amplifier_module/blob/main/hardware/resources/unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf).
-Its title block states sheet 1 of 2, while the supplied PDF contains one
-page. A second page has not been supplied.
+The source drawing is the
+[revision 2.0 schematic](https://github.com/UNIT-Electronics-MX/unit_devlab_i2s_es8311_codec_with_amplifier_module/blob/main/hardware/resources/unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf),
+which has two sheets.
 
-#### **9.1.1 Codec, Power, Amplifier, and Connectors**
+#### **9.1.1 Sheet 1: Codec, Power, Amplifier, and Connectors**
 
-The available PDF page includes IC1 ES8311, IC2 NS4150B, U1/U2 regulators,
-J1/J2/J3/J4/J6, microphone bias, and ground coupling.
+IC1 ES8311, IC2 NS4150B, U1/U2 regulators, J1/J2/J3/J4/J6, the microphone
+input network, the 3.5 mm jack, the power LED, the solder options, and ground
+coupling.
 
-#### **9.1.2 Additional Schematic Sheet**
+#### **9.1.2 Sheet 2: Level Shifters and I2S Connector**
 
-| Field | Value |
-|---|---|
-| Additional sheet file | |
-| Additional circuits | |
-
-#### **9.1.3 Controlled Mechanical Drawing**
-
-| Field | Value |
-|---|---|
-| Drawing file | |
-| Drawing revision | |
+Q1 BSS138AKDW I2C level shifter, RN1 I2C pull-up array, and the J20 I2S
+connector.
 
 ### **9.2 Technical References**
 
@@ -32,51 +23,25 @@ J1/J2/J3/J4/J6, microphone bias, and ground coupling.
    signal names.
 2. The ES8311 User Guide Rev 1.11 defines codec component characteristics
    and register-level interface behavior.
-3. The V1.1.0 top and bottom images identify visible parts and labels but do
-   not validate the revision 2.0 electrical implementation.
+3. The NS4150B datasheet defines the speaker amplifier ratings and CTRL
+   behavior.
+4. The V1.1.0 top and bottom images and the V1.0.0 dimension drawing show the
+   board outline, parts, and labels.
 
-### **9.3 Product Ratings Pending Validation** {.section-page}
-
-| Product characteristic | Value |
-|---|---|
-| Validated VCC input range | |
-| Module current and power budget | |
-| Speaker load and amplifier power rating | |
-| Microphone electrical compatibility | |
-| 3.5 mm plug-contact standard | |
-| Connector mating part numbers | |
-| Overall dimensions and mounting coordinates | |
-| Environmental limits and qualification | |
-| Tested codec initialization and firmware | |
-| Rev 2.0 assembly-to-image correspondence | |
-
-### **9.4 Document Control** {.section-page}
+### **9.3 Document Control** {.section-page}
 
 | Field | Value |
 |---|---|
 | Product | UNIT I2S ES8311 Codec with Amplifier Module |
 | SKU / MPN | UE0097 |
+| Hardware revision | 2.0 |
 | Schematic revision | 2.0 |
-| Board image file revision | V1.1.0 |
+| Board image revision | V1.1.0 |
+| Dimension drawing revision | V1.0.0 |
 | Product Reference | Version 0.1.0 |
 | Publication date | 2026-10-19 |
 | Firmware revision | |
 
-### **9.5 Source Inconsistencies** {.section-page}
+### **9.4 Hardware Errata** {.section-page}
 
-- The board image filenames contain V1.1.0; the schematic title block
-  identifies revision 2.0. The available sources do not reconcile them.
-- The schematic title block identifies sheet 1 of 2, but the supplied PDF
-  has one page.
-- The images call J6 QWIIC and mark the board supply +5V. The schematic
-  connects J6 supply to VCC, not to the regulated 3V3 net.
-- The ES8311 guide cover displays Rev 1.00 while its page footers display
-  Rev 1.11. Component facts in this document are cited to the supplied file.
-
-### **9.6 Hardware Errata** {.section-page}
-
-| Erratum | Status | Resolution |
-|---|---|---|
-| | | |
-
-No hardware erratum has been confirmed for this product.
+There are no known hardware errata for this revision.

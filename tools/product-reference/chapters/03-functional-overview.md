@@ -11,10 +11,10 @@ Clock direction depends on the selected audio mode.
 
 ### **3.2 Board Topology** {.section-page}
 
-QWIIC-style and I2S connectors line one edge. The speaker and microphone
-connectors, 3.5 mm jack, and ten-position castellated host header provide the
-external audio and control connections. Amplifier-off and I2C-address options
-are marked on the opposite side.
+The QWIIC-style I2C connector (J6) and the I2S connector (J20) line one edge.
+The speaker and microphone connectors, 3.5 mm jack, and ten-position
+castellated host header provide the external audio and control connections.
+The amplifier-off and I2C-address solder options are on the bottom side.
 
 ### **3.3 Audio Codec** {.section-page}
 
@@ -43,11 +43,19 @@ MCLK is an input in either mode. The codec can select MCLK or SCLK as its
 internal master-clock source through register settings. The ES8311 User Guide,
 sections 7 and 8, defines the format timing and clock-divider options.
 
+The I2S signals are not level-shifted: they connect directly to the ES8311,
+which runs from 3V3, so the host must use 3.3 V logic on these lines.
+
 ### **3.5 Speaker Amplifier** {.section-page}
 
-The speaker path couples ES8311 OUTP and OUTN into the NS4150B differential
-input. Its PA_OUT+ and PA_OUT− outputs reach J1 through zero-ohm links. The
-host uses PA_CTRL to control the amplifier separately from codec playback.
+The speaker path couples ES8311 OUTP and OUTN through 100 nF capacitors and
+150 kΩ resistors (R12, R13) into the NS4150B differential input. With the
+amplifier's 300 kΩ internal feedback, this sets a voltage gain of 2 (6 dB).
+The PA_OUT+ and PA_OUT− outputs reach J1 through zero-ohm links (L1, L2).
+
+The amplifier CTRL pin is pulled up to VCC by R11 (10 kΩ), so the amplifier is
+enabled by default. The host drives PA_CTRL low to shut the amplifier down,
+independently of codec playback.
 
 ### **3.6 Analog Microphone Input** {.section-page}
 
@@ -56,7 +64,7 @@ signal through an input and bias network to ES8311 MIC1P and MIC1N.
 
 ### **3.7 Status Indicator** {.section-page}
 
-D1 is a green power indicator connected from VCC through R9 to ground. It
+D1 is an orange power indicator connected from VCC through R9 to ground. It
 indicates presence of the module supply; it does not report codec or amplifier
 configuration.
 
@@ -69,29 +77,33 @@ VCC. These power the digital and analog audio circuitry, respectively.
 
 | Supply path | Connected circuits and ports | Function |
 |---|---|---|
-| VCC | IC2, D1, J4, J6, U1, U2 | Module supply distribution |
-| U1 / 3V3 | IC1 digital supply and I2C pull-up | Regulated digital supply |
+| VCC | IC2, D1, J4, J6, U1, U2, RN1 host-side pull-ups | Module supply distribution |
+| U1 / 3V3 | IC1 PVDD and DVDD, Q1 gates, RN1 codec-side pull-ups, I2C-address option | Regulated digital supply |
 | U2 / A_3V3 | IC1 AVDD | Regulated analog supply |
 | AGND and GND | R8 | Zero-ohm ground coupling |
 
 ### **3.10 I2C Control** {.section-page}
 
 I2C reads and writes codec registers; audio samples travel on the separate
-serial audio port. J4 pin 3 (SCL) and J6 pin 4 share the clock net, which
-reaches IC1 CCLK through zero-ohm R7. J4 pin 4 (SDA) and J6 pin 3 share the
-bidirectional data net, which reaches IC1 CDATA through zero-ohm R4.
+serial audio port. J4 pin 3 (SCL) and J6 pin 4 share the host-side clock net;
+J4 pin 4 (SDA) and J6 pin 3 share the host-side data net.
 
-R5 pulls CE to 3V3, selecting the 7-bit address 0x19. The ES8311 User Guide
-specifies an I2C transfer rate below 400 kbit/s and recommends 1–4.7 kΩ
-pull-ups for CCLK and CDATA. Dedicated SCL/SDA pull-ups are not shown in the
-released circuit drawing; verify the assembled bus pull-ups and their
-voltage before connecting another I2C device.
+Q1 (BSS138AKDW) translates both lines between the VCC host side and the 3V3
+codec side. RN1 provides 10 kΩ pull-ups on each side: SCL and SDA to VCC,
+SCL_3V3 and SDA_3V3 to 3V3. SCL_3V3 reaches IC1 CCLK through zero-ohm R7, and
+SDA_3V3 reaches IC1 CDATA through zero-ohm R4.
+
+The ES8311 CE pin selects the I2C address. R5 (10 kΩ) pulls CE low, giving the
+default 7-bit address 0x18. Closing the I2C ADD solder jumper ties CE to 3V3
+and selects 0x19. The ES8311 User Guide specifies an I2C transfer rate below
+400 kbit/s.
 
 ### **3.11 Headphone / Jack Path** {.section-page}
 
-The module also routes the ES8311 differential outputs through coupling and link
-parts to J3, a PJ-320D 3.5 mm jack. MIC1P and ground are present at the jack
-circuit as well.
+J3 is a PJ-320D four-contact 3.5 mm jack. The ES8311 OUTP output feeds both
+audio contacts (pins 2 and 3) through 22 Ω series resistors (R17, R19), so a
+stereo headphone receives the same mono signal in both channels. Pin 1 connects
+to MIC1P, shared with the J2 microphone input, and pin 4 is analog ground.
 
 ### **3.12 I2C and QWIIC Expansion** {.section-page}
 

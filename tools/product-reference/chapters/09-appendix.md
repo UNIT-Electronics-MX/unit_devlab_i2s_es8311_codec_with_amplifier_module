@@ -3,7 +3,7 @@
 ### **9.1 Schematic**
 
 The source drawing is the
-[revision 2.0 schematic](https://github.com/UNIT-Electronics-MX/unit_devlab_i2s_es8311_codec_with_amplifier_module/blob/main/hardware/resources/unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf),
+[revision 2.0 schematic](https://github.com/UNIT-Electronics-MX/unit_devlab_i2s_es8311_codec_with_amplifier_module/blob/main/hardware/unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf),
 which has two sheets.
 
 #### **9.1.1 Sheet 1: Codec, Power, Amplifier, and Connectors**

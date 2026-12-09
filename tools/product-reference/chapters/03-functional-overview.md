@@ -7,7 +7,7 @@ Clock direction depends on the selected audio mode.
 
 ### **3.1 Block Diagram** {.section-page}
 
-![Functional block diagram of the ES8311 codec, microphone input, jack path, and NS4150B speaker amplifier](hardware/img/unit_block_diagram_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png){width=6.5in}
+![Functional block diagram of the ES8311 codec, microphone input, jack path, and NS4150B speaker amplifier](hardware/resources/unit_block_diagram_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png){width=6.5in}
 
 ### **3.2 Board Topology** {.section-page}
 

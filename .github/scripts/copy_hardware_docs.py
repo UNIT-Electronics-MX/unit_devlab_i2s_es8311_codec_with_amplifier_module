@@ -13,19 +13,6 @@ DOCS_DIR = BASE_DIR / "docs"
 DOCS_HARDWARE_DIR = DOCS_DIR / "hardware"
 PRODUCT_REFERENCE_BUILD_DIR = BASE_DIR / "build" / "product-reference"
 PRODUCT_REFERENCE_BOOK = BASE_DIR / "tools" / "product-reference" / "book.yml"
-PUBLISHED_HARDWARE_FILES = (
-    "README.md",
-    "assets/README.md",
-    "img/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png",
-    "img/unit_bottom_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png",
-    "img/unit_block_diagram_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png",
-    "pinout/unit_j4_header_pinout_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png",
-    "pinout/unit_dimensions_v_0_0_1ue0097_es8311.pdf",
-    "pinout/unit_topology_v_0_0_1ue0097_es8311.png",
-    "pinout/unit_pinout_v_0_0_1ue0097_es8311_es.pdf",
-    "resources/es8311_user_guide.pdf",
-    "resources/unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf",
-)
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".svg", ".webp"}
 DOCUMENT_EXTENSIONS = {".pdf", ".docx", ".doc", ".txt", ".md"}
@@ -231,14 +218,7 @@ def copy_hardware_files():
 
     if DOCS_HARDWARE_DIR.exists():
         shutil.rmtree(DOCS_HARDWARE_DIR)
-    DOCS_HARDWARE_DIR.mkdir(parents=True)
-    for relative_path in PUBLISHED_HARDWARE_FILES:
-        source = HARDWARE_DIR / relative_path
-        if not source.is_file():
-            raise FileNotFoundError(f"Hardware source not found: {source}")
-        destination = DOCS_HARDWARE_DIR / relative_path
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, destination)
+    shutil.copytree(HARDWARE_DIR, DOCS_HARDWARE_DIR)
 
     if PRODUCT_REFERENCE_BUILD_DIR.is_dir():
         for generated_file in sorted(PRODUCT_REFERENCE_BUILD_DIR.iterdir()):

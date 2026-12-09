@@ -6,7 +6,7 @@ an analog microphone input, a 3.5 mm audio jack, a two-pin speaker output,
 I2S/PCM audio signals, and I2C control.
 
 <div align="center">
-  <img src="hardware/img/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png" width="450px" alt="UE0097 I2S ES8311 Codec with Amplifier Module top view">
+  <img src="hardware/resources/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png" width="450px" alt="UE0097 I2S ES8311 Codec with Amplifier Module top view">
   <p><em>UNIT I2S ES8311 Codec with Amplifier Module</em></p>
 </div>
 
@@ -57,9 +57,9 @@ The publication workflow builds the PDF and DOCX and lists them on the
 
 ### Hardware sources
 
-- [UE0097 revision 2.0 schematic](hardware/resources/unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf)
-- [ES8311 User Guide](hardware/resources/es8311_user_guide.pdf)
-- [Top and bottom board views](hardware/assets/README.md)
+- [UE0097 revision 2.0 schematic](hardware/unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf)
+- [ES8311 User Guide](hardware/es8311_user_guide.pdf)
+- [Top and bottom board views](hardware/README.md#board-views)
 - [Hardware overview](hardware/README.md)
 
 The board images are labelled V1.1.0, while the available schematic is

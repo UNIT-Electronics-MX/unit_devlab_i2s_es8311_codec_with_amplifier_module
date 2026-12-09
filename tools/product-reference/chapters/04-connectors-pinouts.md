@@ -6,14 +6,14 @@ host header. Connector pin numbers below follow the revision 2.0 schematic.
 ### **4.1 General Pinout** {.section-page}
 
 The general pinout drawing
-(hardware/resources/unit_pinout_v_0_0_1ue0097_es8311_es.pdf) shows the top and
+(hardware/unit_pinout_v_0_0_1ue0097_es8311_es.pdf) shows the top and
 bottom views with every connector, signal, and solder option. The diagram and
 table below detail the J4 host header.
 
 **J4 host header pinout**
 
 J4 is the ten-position castellated host header.\
-![Top view showing the J4 host header signals and microphone and speaker connectors](hardware/pinout/unit_j4_header_pinout_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png){width=6.5in}
+![Top view showing the J4 host header signals and microphone and speaker connectors](hardware/resources/unit_j4_header_pinout_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png){width=6.5in}
 
 Directions are relative to the module.
 

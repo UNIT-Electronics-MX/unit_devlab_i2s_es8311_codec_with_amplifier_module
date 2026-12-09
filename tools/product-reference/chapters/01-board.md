@@ -45,9 +45,9 @@ Mating connector types are listed in Section 4.10.
 
 ### **1.4 Board Views** {.section-page}
 
-![Top view of the module](hardware/img/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png){width=4.8in}
+![Top view of the module](hardware/resources/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png){width=4.8in}
 
-![Bottom view of the module](hardware/img/unit_bottom_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png){width=4.8in}
+![Bottom view of the module](hardware/resources/unit_bottom_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png){width=4.8in}
 
 The views show connector placement and labels. Chapter 4 identifies the
 electrical connections of each connector.

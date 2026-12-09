@@ -17,7 +17,7 @@ The supplied schematic identifies `U1` and `U2` as 3.3 V supplies for the digita
 
 ## Block Diagram
 
-![UE0097 functional block diagram](img/unit_block_diagram_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png)
+![UE0097 functional block diagram](resources/unit_block_diagram_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png)
 
 ## Naming Rules
 
@@ -41,15 +41,15 @@ The supplied schematic identifies `U1` and `U2` as 3.3 V supplies for the digita
 
 ### Board Views
 
-![UE0097 top view](img/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png)
+![UE0097 top view](resources/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png)
 
-![UE0097 bottom view](img/unit_bottom_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png)
+![UE0097 bottom view](resources/unit_bottom_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png)
 
-[Schematic revision 2.0](resources/unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf)
+[Schematic revision 2.0](unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf)
 
 ## Pinout
 
-![J4 host header pinout](pinout/unit_j4_header_pinout_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png)
+![J4 host header pinout](resources/unit_j4_header_pinout_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png)
 
 | Pin | Signal | Function |
 |---:|---|---|
@@ -103,12 +103,12 @@ performance has not been characterized.
 
 ## References
 
-- [Revision 2.0 schematic](resources/unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf)
-- [ES8311 User Guide](resources/es8311_user_guide.pdf)
-- [Top view](img/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png)
-- [Bottom view](img/unit_bottom_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png)
-- [Functional block diagram](img/unit_block_diagram_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png)
-- [J4 host header pinout](pinout/unit_j4_header_pinout_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png)
+- [Revision 2.0 schematic](unit_sch_v_2_0_0_i2s_es8311_codec_with_amplifier_module.pdf)
+- [ES8311 User Guide](es8311_user_guide.pdf)
+- [Top view](resources/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png)
+- [Bottom view](resources/unit_bottom_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png)
+- [Functional block diagram](resources/unit_block_diagram_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png)
+- [J4 host header pinout](resources/unit_j4_header_pinout_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png)
 
 Validated VCC limits, speaker load, output power, current consumption, and
 mechanical dimensions are not supplied in the available board documents.

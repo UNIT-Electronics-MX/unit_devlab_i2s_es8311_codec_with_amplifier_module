@@ -7,7 +7,7 @@ power, configures the audio path over I2C, and exchanges samples and clocks
 over I2S/PCM. Inside the product, the ES8311 handles conversion and the
 NS4150B drives the speaker output.
 
-![Top view of the audio module](hardware/img/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png){width=4.5in}
+![Top view of the audio module](hardware/resources/unit_top_v_1_1_0_i2s_es8311_codec_with_amplifier_module.png){width=4.5in}
 
 ### **Applications**
 

@@ -49,7 +49,9 @@ The supplied schematic identifies `U1` and `U2` as 3.3 V supplies for the digita
 
 ## Pinout
 
-![J4 host header pinout](resources/unit_j4_header_pinout_v_0_1_0_i2s_es8311_codec_with_amplifier_module.png)
+<div align="center">
+    <a href="./unit_pinout_v_0_0_1ue0097_es8311_en.pdf"><img src="./resources/unit_pinout_v_0_0_1ue0097_es8311_en.png" width="500px"><br/>Pinout</a>
+    <br/>
 
 | Pin | Signal | Function |
 |---:|---|---|
@@ -71,11 +73,19 @@ power and logic requirements before connecting it.
 
 ## Dimensions
 
-Validated board dimensions are not supplied in the available product-specific documents.
+<div align="center">
+    <a href="./unit_dimensions_v_0_0_1ue0097_es8311.pdf"><img src="./resources/unit_dimensions_v_0_0_1ue0097_es8311.png" width="500px"><br/>Dimensions</a>
+    <br/>
+
 
 ## Topology
 
-The ES8311 codec connects to the host through J4 and drives the NS4150B speaker amplifier. The supplied schematic also shows a microphone input and a 3.5 mm audio jack. See the [Block Diagram](#block-diagram) for the functional paths.
+<div align="center">
+    <a href="./resources/unit_topology_v_0_0_1ue0097_es8311.png"><img src="./resources/unit_topology_v_0_0_1ue0097_es8311.png" width="500px"><br/>Topology</a>
+    <br/>
+
+
+
 
 ## Pin & Connector Layout
 
